@@ -1,0 +1,37 @@
+networks:
+  gitea-network:
+    external: false
+
+services:
+  gitea:
+    image: gitea/gitea:1.24.6
+    container_name: gitea
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    volumes:
+      - ./data/gitea:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - 3000:3000
+    networks:
+      - gitea-network
+  gitea-runner:
+    image: gitea/act_runner:0.2.13
+    container_name: gitea-runner
+    depends_on:
+      - gitea
+    networks:
+      - gitea-network
+    volumes:
+      - ./token.txt:/token.txt
+      - ./config.yml:/config.yml
+      - ./data/act_runner:/data
+      - ./data/cache:/root/.cache
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - CONFIG_FILE=/config.yml
+      - GITEA_INSTANCE_URL=http://gitea:3000/
+      - GITEA_RUNNER_REGISTRATION_TOKEN_FILE=/token.txt
+    restart: on-failure
