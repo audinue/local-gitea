@@ -2,6 +2,8 @@
 
 Local gitea + action runner example.
 
+Article: https://dev.to/audinue/gitea-action-runner-on-localhost-full-setup-guide-for-developers-4jkh
+
 ## Step 1
 
 ```shell
